@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only verified Shizuku APKs. Android's installer receives a read grant for the selected file. -->
+<paths>
+    <files-path name="shizuku-builds" path="shizuku-builds/" />
+</paths>

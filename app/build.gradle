@@ -1,0 +1,147 @@
+plugins {
+    id "com.android.application"
+}
+
+// Private file is deliberately excluded from version control. Never log its values.
+def releaseKeyFile = rootProject.file("keystore.properties")
+def releaseKeyProperties = new Properties()
+if (releaseKeyFile.isFile()) {
+    releaseKeyFile.withInputStream { releaseKeyProperties.load(it) }
+}
+def releaseKeys = ["storeFile", "storePassword", "keyAlias", "keyPassword"]
+def releaseKeyReady = releaseKeys.every { releaseKeyProperties.getProperty(it)?.trim() }
+
+def verifyReleaseSigning = tasks.register("verifyReleaseSigning") {
+    doLast {
+        if (!releaseKeyReady) {
+            throw new GradleException("Release signing is not configured. Fill the ignored keystore.properties locally; see docs/RELEASING.md. No unsigned release will be packaged.")
+        }
+        if (!rootProject.file(releaseKeyProperties.getProperty("storeFile")).isFile()) {
+            throw new GradleException("The configured release keystore file was not found. Check it locally.")
+        }
+    }
+}
+
+android {
+    namespace "app.inairos.toolkit"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "app.inairos.toolkit"
+        minSdk 29
+        targetSdk 34
+        // Increment this whenever the privileged daemon code changes. Shizuku uses
+        // the internal code to replace an older daemon after an APK update.
+        versionCode 1247
+        versionName "1.0-beta"
+        testInstrumentationRunner project.findProperty("testRunner") ?: "app.inairos.toolkit.SketchpadSetupInstrumentation"
+        // Four ABIs: the Pod uses arm64-v8a; the emulator tests use x86_64.
+        ndk {
+            abiFilters "arm64-v8a", "armeabi-v7a", "x86", "x86_64"
+        }
+    }
+
+    ndkVersion "27.0.12077973"
+
+    // The two native libraries (Pod buttons/trackpad, USB camera) are built from src/main/cpp, so the source alone
+    // builds the app.
+    externalNativeBuild {
+        cmake {
+            path "src/main/cpp/CMakeLists.txt"
+            version "3.22.1"
+        }
+    }
+
+    // Shizuku/root UserService runs outside the app process. Its class loader
+    // cannot resolve a .so stored only inside the APK on this Pod firmware.
+    // Extract the JNI library so NativeInputGrab can claim the Pod buttons.
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
+
+    buildFeatures {
+        aidl true
+        buildConfig true
+    }
+
+    signingConfigs {
+        if (releaseKeyReady) {
+            release {
+                storeFile rootProject.file(releaseKeyProperties.getProperty("storeFile"))
+                storePassword releaseKeyProperties.getProperty("storePassword")
+                keyAlias releaseKeyProperties.getProperty("keyAlias")
+                keyPassword releaseKeyProperties.getProperty("keyPassword")
+            }
+        }
+    }
+    buildTypes {
+        // The builds installed on the Pod are not debuggable, so an ADB session can't run code
+        // as Toolkit (run-as, debugger), which in Root mode would mean running as root. Same debug signing key, so it
+        // installs as a normal update. BuildConfig.DEBUG follows `debuggable`; Toolkit's diagnostic logging uses
+        // BuildConfig.DIAGNOSTICS instead, so the Pod builds keep it.
+        debug {
+            debuggable false
+            buildConfigField "boolean", "DIAGNOSTICS", "true"
+        }
+        release {
+            debuggable false
+            buildConfigField "boolean", "DIAGNOSTICS", "false"
+            // Reflection/JNI are extensive; don't introduce unverified shrinking here.
+            minifyEnabled false
+            if (releaseKeyReady) signingConfig signingConfigs.release
+        }
+    }
+
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Apple TV pairing needs Ed25519 and X25519, so only those classes of Tink are packaged.
+configurations {
+    tink { transitive = false }
+}
+def tinkCurves = tasks.register("tinkCurves", Jar) {
+    archiveFileName = "tink-curves.jar"
+    destinationDirectory = layout.buildDirectory.dir("tink")
+    from({ zipTree(configurations.tink.singleFile) }) {
+        include "com/google/crypto/tink/PublicKeySign.class", "com/google/crypto/tink/PublicKeyVerify.class",
+                "com/google/crypto/tink/annotations/Alpha.class", "com/google/crypto/tink/config/internal/TinkFips*.class"
+        for (name in ["BuildDispatchedCode", "TinkBugException", "Util"]) include "com/google/crypto/tink/internal/${name}.class"
+        for (name in ["Bytes", "Curve25519", "Ed25519*", "EngineFactory", "EngineWrapper", "EngineWrapper\$*", "Enums", "Enums\$*",
+                      "Field25519", "Hex", "Random", "Random\$*", "SubtleUtil", "SubtleUtil\$*", "Validators", "Validators\$*", "X25519"])
+            include "com/google/crypto/tink/subtle/${name}.class"
+        include "com/google/crypto/tink/util/Bytes.class"
+    }
+}
+
+tasks.configureEach {
+    if (name in ["packageRelease", "packageReleaseBundle", "signReleaseBundle",
+                 "bundleRelease", "assembleRelease", "validateSigningRelease"]) {
+        dependsOn verifyReleaseSigning
+    }
+}
+
+dependencies {
+    tink "com.google.crypto.tink:tink:1.7.0"
+    implementation files(tinkCurves)
+    implementation "com.nulab-inc:zxcvbn:1.9.0"
+    implementation "org.java-websocket:Java-WebSocket:1.6.0"
+    def shizukuVersion = "13.1.5"
+    implementation "androidx.core:core:1.13.1"
+    implementation "dev.rikka.shizuku:api:$shizukuVersion"
+    implementation "dev.rikka.shizuku:provider:$shizukuVersion"
+    implementation "com.github.topjohnwu.libsu:service:6.0.0"
+    implementation "org.lsposed.hiddenapibypass:hiddenapibypass:6.1"
+    implementation "com.google.zxing:core:3.5.3"
+    implementation "com.android.tools.build:apksig:8.13.2"
+}

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:previewLayout="@android:layout/simple_list_item_1"
+    android:previewImage="@android:drawable/ic_menu_gallery" />

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">INAIR OS Toolkit</string>
+    <string name="folder_count_inline">· %1$s</string>
+    <string name="automation_key_label">Authentication key · %1$s</string>
+    <string name="automation_key_unsaved">Not saved</string>
+    <string name="automation_key_saved">Saved</string>
+    <string name="authentication_key">Authentication key</string>
+    <string name="draw_similar_gesture">Similar gesture</string>
+    <string name="draw_live_preview_label">Show live drawing preview</string>
+    <string name="draw_live_hint_label">Show possible match while drawing</string>
+    <string name="window_distance_show_live_popup">Show live distance popup</string>
+    <string name="widget_wake_label">Show widgets on wake</string>
+    <!-- 856: shown in Android's Accessibility settings for Toolkit's pairing-code reader. -->
+    <string name="shizuku_pairing_reader_label">Toolkit Shizuku pairing code</string>
+    <string name="shizuku_pairing_reader_description">Enters Shizuku\'s wireless-debugging pairing code for you. While Shizuku is waiting for a code, Toolkit reads only the 6-digit code in Android\'s "Pair device with pairing code" dialog (Settings app only) and hands it to Shizuku. It reads nothing else and never saves or sends the code anywhere else. Turn it off after pairing if you like.</string>
+    <string name="automation_fan_winner">Fan is using %1$s because %2$s is also visible.</string>
+    <plurals name="automation_rules_shown">
+        <item quantity="one">%d rule shown</item>
+        <item quantity="other">%d rules shown</item>
+    </plurals>
+    <string name="xr_keep_background_visible">Keep background visible</string>
+    <string name="scan_wifi_qr_on_pod">Scan this Wi-Fi QR code on the Pod screen.</string>
+    <string name="adb_network_unavailable">Connect to an available Wi-Fi or Ethernet network and try again.</string>
+    <string name="adb_approve_prompt">Unlock the other device and approve its Android debugging prompt within 30 seconds. The prompt should show this fingerprint:\n%1$s</string>
+    <string name="adb_network_confirmed">Network confirmed. The next button will connect.</string>
+    <string name="adb_list_repaired">ADB device list reset. You can add a receiver again.</string>
+    <string name="adb_network_changed">The network changed or is unavailable. Reopen authorization.</string>
+    <string name="adb_network_transport">Current connection · %1$s</string>
+    <string name="backup_password_protect">Password-protect this backup</string>
+    <string name="shortcut_pending_modes">Tap Done to save changes to %1$s</string>
+    <string name="shortcut_no_selection">Choose an action for this mode</string>
+    <string name="widget_previews_title">%1$s widgets</string>
+    <string name="widget_previews_loading">Loading previews…</string>
+    <string name="window_action_copy_to">Copy to %1$s</string>
+</resources>
+

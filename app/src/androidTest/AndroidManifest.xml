@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <instrumentation android:name="app.inairos.toolkit.SketchpadSetupInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.StarImageInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.SketchNavigationInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.SketchpadSmokeInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.UtilitiesLiveInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WidgetSettingsInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.NavigationFlowInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.CompactPagesInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WidgetLandscapeFitInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.ResetControlsInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.ResetControlsUiInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.BatteryAppSafetyInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.EnterpriseWifiQrInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WidgetStartupInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WidgetStartupPagesInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WidgetStartupAnimationInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WidgetStartupHandoffInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.ControllerStartupRetryInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WidgetRenderTimingInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WidgetDeckDesignInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.SoundCalibrationDialogInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.UtilitiesAwakeInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WidgetAccessPreviewInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.ShizukuReadyInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.PodAccessInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.PodStatusHeaderInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.PodAccessInlineInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.PodPowerMenuInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.ShizukuRecoveryInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.PodServiceShortcutInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.MainWidgetDeckInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.BackupRestoreInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.LaunchLayoutInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.PodWifiBadgeInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.PodClockInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WidgetActivityInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WidgetArrangeKeysInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.PodDebuggingAwakeInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WidgetBundleInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.PodVolumeInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WidgetNavigationInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WidgetShortcutsInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WidgetArrangeInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WidgetScreenshotInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.ScreenshotCountdownInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.ScreenshotFlashInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.ScreenshotModeInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.ShizukuDesignInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.SettingsDesignInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.SettingsSubpageDesignInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.ButtonGuideDesignInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.GuideAssignmentsInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.GuideStructureInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.RemappingPageInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.ScrollRailInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WidgetWideLayoutInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.ExternalModeAssignmentsInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.PodAssistantMigrationInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.EdgeZoneInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.TouchZoneUiInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.BatteryOptimizationUiInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.BatteryPageInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.Wide608LayoutInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.PinnedPreviewInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.PageAuditInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.Audit636Instrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.AppIconLoaderInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.RemappingFitInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.NativeNoticeArtworkInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.CompactGestureNoticeInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.ShortcutActionMenuInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WirelessDebuggingInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WirelessDebuggingAccessInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WirelessPairingSafetyInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.PodTitleInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WidgetPolishInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WidgetPageResumeInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WidgetSetupInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WidgetPickerInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.WidgetDisconnectInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.UtilityArcInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.UtilityRenderingInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.PermissionFailureInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.NativePopupInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.BrandMarkMockupInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.GuideNavMockupInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.GestureModesInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.RawGestureOwnershipInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.PopupPolishInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.Ai3dSettingsInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.DisplayDisconnectSafetyInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.DisplayApplyInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.HiddenResolutionInstrumentation" android:targetPackage="app.inairos.toolkit" />
+
+    <instrumentation android:name="app.inairos.toolkit.WidgetVisibilityInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.NativeScrollInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.ZoneScrollInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.SettingsCardsFlowInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.AssistantPickerDesignInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.LauncherAppPickerInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <instrumentation android:name="app.inairos.toolkit.PinchPacketInstrumentation" android:targetPackage="app.inairos.toolkit" />
+    <application>
+        <activity android:name="app.inairos.toolkit.AutomationShortcutProbeActivity"
+            android:exported="true" android:label="Toolkit shortcut test">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/automation_shortcut_probe" />
+        </activity>
+        <service android:name="app.inairos.toolkit.CrossUidPopupFixtureService"
+            android:process=":cross_uid_popup_fixture" android:exported="true" />
+        <provider android:name="app.inairos.toolkit.BackupFixtureProvider" android:authorities="app.inairos.toolkit.test.backups" android:exported="true" />
+    </application>
+</manifest>

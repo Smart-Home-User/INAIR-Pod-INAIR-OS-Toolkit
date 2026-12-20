@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <!-- Finds the AnyMote Home IR hub the first time; never used to work out location. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" tools:targetApi="s" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- USB Camera page: Android only allows USB access to video-class devices when the app holds
+         Camera. Turned on by the Shizuku/Root helper after the user taps Allow on the Pod screen. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- 827: approximate location once, for the compass true-north offset; only the offset is kept. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- 829: optional precise location so GPS can run at full power for the offset search; only the offset is kept. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+    <!-- USB-C IR blasters for IR remotes (optional). -->
+    <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- App drawer "Uninstall app" opens Android's own uninstall confirmation. -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <!-- 851: the Shizuku controls install the chosen Shizuku build with Android's own install prompt when
+         Toolkit's Shizuku or Root helper isn't available (and remove another build with the uninstall
+         prompt above). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- The battery manager lists installed apps, including those without launchers. -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+    <!-- Required by Android's custom widget-host binding flow. This declaration
+         does not grant access: beginAdd() still requests user consent when needed.
+         https://developer.android.com/develop/ui/views/appwidgets/host -->
+    <uses-permission android:name="android.permission.BIND_APPWIDGET"
+        tools:ignore="ProtectedPermissions" />
+    <queries>
+        <intent><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent>
+        <package android:name="moe.shizuku.privileged.api" />
+        <intent>
+            <action android:name="android.intent.action.INSTALL_PACKAGE" />
+            <data android:scheme="content" android:mimeType="application/vnd.android.package-archive" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.DELETE" />
+            <data android:scheme="package" />
+        </intent>
+        <package android:name="com.openai.chatgpt" />
+        <package android:name="ai.x.grok" />
+        <intent>
+            <action android:name="android.service.voice.VoiceInteractionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.ASSIST" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".ToolkitApplication"
+        android:allowBackup="false"
+        android:enableOnBackInvokedCallback="true"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/no_automatic_backup"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:resizeableActivity="true"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.INAIROSToolkit">
+        <activity android:name=".RootlessWidgetActivity" android:exported="false"
+            tools:targetApi="34"
+            android:canDisplayOnRemoteDevices="false" android:excludeFromRecents="true"
+            android:noHistory="true" android:autoRemoveFromRecents="true"
+            android:taskAffinity="app.inairos.toolkit.rootlesswidgets"
+            android:theme="@style/Theme.INAIROSToolkit.PodDeck" />
+        <receiver android:name=".WidgetStartupReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.USER_UNLOCKED" />
+            </intent-filter>
+        </receiver>
+        <activity android:name=".PodAccessActivity" android:exported="false"
+            tools:targetApi="33"
+            android:canDisplayOnRemoteDevices="false" android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:taskAffinity="app.inairos.toolkit.podaccess"
+            android:theme="@style/Theme.INAIROSToolkit.PodDeck" />
+        <activity android:name=".BackupRestoreActivity" android:exported="false" android:canDisplayOnRemoteDevices="false" />
+        <activity android:name=".TvRemoteSetupActivity" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden" />
+        <activity android:name=".AdbDevicesActivity" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden" />
+
+        <activity android:name=".SketchpadSettingsActivity" android:exported="false" />
+        <activity android:name=".UtilitiesSettingsActivity" android:exported="false" />
+        <activity android:name=".MediaControlsSettingsActivity" android:exported="false" />
+        <activity android:name=".RemoteControlsSettingsActivity" android:exported="false" />
+        <activity android:name=".PodSettingsActivity" android:exported="false" />
+        <activity android:name=".CameraSettingsActivity" android:exported="false" />
+        <activity android:name=".BluetoothMouseSettingsActivity" android:exported="false" />
+
+        <activity
+            android:name=".PodWidgetDeckActivity"
+            android:enableOnBackInvokedCallback="false"
+            android:canDisplayOnRemoteDevices="false"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:screenOrientation="nosensor"
+            android:theme="@style/Theme.INAIROSToolkit.PodDeck" />
+
+        <activity
+            android:name=".PodTvSetupActivity"
+            android:permission="android.permission.DUMP"
+            android:exported="true"
+            android:canDisplayOnRemoteDevices="false"
+            android:excludeFromRecents="true"
+            android:enableOnBackInvokedCallback="false"
+            android:launchMode="singleTask"
+            android:taskAffinity="app.inairos.toolkit.podtv"
+            tools:targetApi="33"
+            android:theme="@style/Theme.INAIROSToolkit.PodDeck" />
+
+        <service
+            android:name=".MicrophoneForegroundService"
+            android:exported="true"
+            android:foregroundServiceType="microphone"
+            android:permission="android.permission.DUMP" />
+
+        <activity
+            android:name=".GuideActivity"
+            android:canDisplayOnRemoteDevices="false"
+            android:exported="false" />
+
+        <activity
+            android:name=".CustomGesturesActivity"
+            android:canDisplayOnRemoteDevices="false"
+            android:exported="false" />
+
+        <activity
+            android:name=".GestureModesActivity"
+            android:canDisplayOnRemoteDevices="false"
+            android:exported="false" />
+
+        <activity
+            android:name=".DrawGesturesActivity"
+            android:canDisplayOnRemoteDevices="false"
+            android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden"
+            android:exported="false" />
+        <!-- 865: Draw settings, from the gear on the Draw gestures page (not exported) -->
+        <activity
+            android:name=".DrawSettingsActivity"
+            android:canDisplayOnRemoteDevices="false"
+            android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden"
+            android:exported="false" />
+
+        <!-- uiMode: Android's Dark theme can change from this page; Toolkit is always dark, so it keeps its place. -->
+        <activity
+            android:name=".SettingsHubActivity"
+            android:canDisplayOnRemoteDevices="false"
+            android:configChanges="uiMode"
+            android:exported="false" />
+
+        <activity
+            android:name=".UpdateActivity"
+            android:canDisplayOnRemoteDevices="false"
+            android:exported="false" />
+
+        <activity android:name=".AndroidWidgetSettingsActivity"
+            android:exported="false" android:canDisplayOnRemoteDevices="false" />
+        <activity android:name=".WallpaperSettingsActivity"
+            android:exported="false" android:canDisplayOnRemoteDevices="false" />
+        <activity android:name=".PerAppAutomationsActivity" android:exported="false" />
+        <activity android:name=".RestrictedSettingsActivity"
+            android:exported="false" android:canDisplayOnRemoteDevices="false" />
+        <!-- 861: Shizuku intents (watchdog, actions for automation apps), from "More intents" in the Shizuku controls. -->
+        <!-- Voice commands: the list of commands, own phrases, a typed test and the speech recognition choice. -->
+        <activity android:name=".VoiceCommandsActivity" android:exported="false" />
+        <activity android:name=".ShizukuIntentsActivity"
+            android:exported="false" android:canDisplayOnRemoteDevices="false"
+            tools:targetApi="33" />
+        <!-- 984: Settings > Resources > Open-source licenses (read-only). -->
+        <activity android:name=".SecurityPrivacyActivity" android:exported="false" />
+        <activity android:name=".OpenSourceLicensesActivity"
+            android:exported="false" android:canDisplayOnRemoteDevices="false"
+            tools:targetApi="33" />
+        <!-- 853: Toolkit's pairing-code window for Shizuku (opens by itself when Shizuku asks for the code). -->
+        <activity android:name=".ShizukuPairingActivity"
+            android:exported="false"
+            android:excludeFromRecents="true" android:launchMode="singleTask"
+            android:taskAffinity="app.inairos.toolkit.shizukupairing"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
+            android:windowSoftInputMode="adjustResize|stateAlwaysHidden"
+            android:theme="@style/Theme.INAIROSToolkit.PairingPopup" />
+        <!-- 854: does nothing; switched on and back to make Android rebind the notification listener. -->
+        <receiver android:name=".ListenerRebindNudge"
+            android:enabled="false" android:exported="false" />
+        <!-- 856: pairing-code reader (accessibility service, off until turned on; Settings app only). -->
+        <service android:name=".ShizukuPairingCodeReader"
+            android:exported="true" android:label="@string/shizuku_pairing_reader_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice"
+                android:resource="@xml/shizuku_pairing_reader" />
+        </service>
+
+        <activity
+            android:name=".WidgetDeckSettingsActivity"
+            android:canDisplayOnRemoteDevices="false"
+            android:exported="false" />
+        <activity
+            android:name=".ButtonRemappingActivity"
+            android:canDisplayOnRemoteDevices="false"
+            android:exported="false" />
+
+        <activity
+            android:name=".QrCardSettingsActivity"
+            android:canDisplayOnRemoteDevices="false"
+            android:exported="false" />
+
+        <activity
+            android:name=".WindowLayoutAppsActivity"
+            android:canDisplayOnRemoteDevices="false"
+            android:exported="false" />
+
+        <!-- 859: All settings (every setting in one place; opens each setting's own page). Not exported. -->
+        <activity
+            android:name=".AllSettingsActivity"
+            android:canDisplayOnRemoteDevices="false"
+            android:exported="false"
+            tools:targetApi="33" />
+
+        <activity android:name=".Ai3dAppsActivity"
+            android:canDisplayOnRemoteDevices="false" android:exported="false" />
+
+        <activity android:name=".WindowPositionAppsActivity"
+            android:canDisplayOnRemoteDevices="false" android:exported="false" />
+
+        <activity android:name=".BatteryBackgroundActivity"
+            android:canDisplayOnRemoteDevices="false" android:exported="false" />
+
+        <activity
+            android:name=".MainActivity"
+            android:canDisplayOnRemoteDevices="false"
+            android:exported="true"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".ControlOverlayService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse|connectedDevice">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="User-controlled gesture overlay for the INAIR Pod touchscreen" />
+        </service>
+
+        <!-- App drawer: its own task and window. The Shizuku/Root helper opens it from the
+             Window Controls popup and the App drawer shortcut (shell and root hold DUMP). -->
+        <activity
+            android:name=".AppDrawerActivity"
+            android:canDisplayOnRemoteDevices="false"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:permission="android.permission.DUMP"
+            android:taskAffinity="app.inairos.toolkit.drawer" />
+
+        <activity
+            android:name=".WidgetSetupEntryActivity"
+            android:canDisplayOnRemoteDevices="false"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:noHistory="true"
+            android:permission="android.permission.DUMP"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay" />
+
+        <activity
+            android:name=".RecoveryKickActivity"
+            android:canDisplayOnRemoteDevices="false"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:noHistory="true"
+            android:permission="android.permission.DUMP"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay" />
+
+        <activity
+            android:name=".RootBootKickActivity"
+            android:canDisplayOnRemoteDevices="false"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:noHistory="true"
+            android:permission="android.permission.DUMP"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay" />
+
+        <service
+            android:name=".RemoteCastNotificationService"
+            android:exported="true"
+            android:label="INAIR OS Toolkit remote media"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".BootReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.USER_UNLOCKED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <service android:name=".BootRecoveryJob"
+            android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <receiver
+            android:name=".ControllerRecoveryReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
+
+        <!-- 852: lends the downloaded, checked Shizuku APK to Android's installer (read grant per install). -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.shizukubuilds"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/shizuku_builds_paths" />
+        </provider>
+
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+    </application>
+
+</manifest>

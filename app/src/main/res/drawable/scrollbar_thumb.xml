@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true" android:drawable="@drawable/scrollbar_thumb_active" />
+    <item android:state_hovered="true" android:drawable="@drawable/scrollbar_thumb_active" />
+    <item android:state_focused="true" android:drawable="@drawable/scrollbar_thumb_active" />
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#548BDD" />
+            <corners android:radius="3dp" />
+            <size android:width="6dp" android:height="28dp" />
+        </shape>
+    </item>
+</selector>

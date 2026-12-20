@@ -1,0 +1,7 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="message1016" android:shortcutShortLabel="@string/automation_shortcut_probe_label">
+        <intent android:action="app.inairos.toolkit.test.SHOW_MESSAGE"
+            android:targetPackage="app.inairos.toolkit.test"
+            android:targetClass="app.inairos.toolkit.AutomationShortcutProbeActivity" />
+    </shortcut>
+</shortcuts>

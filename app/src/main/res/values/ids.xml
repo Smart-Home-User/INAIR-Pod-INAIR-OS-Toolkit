@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Word shown beside a cyan header link's icon (PodUi.headerLink). -->
+    <item name="toolkit_header_link_label" type="id" />
+    <!-- 924: accessibility action that turns a saved automation off or on from its card. -->
+    <item name="automation_rule_toggle" type="id" />
+    <!-- 940: a switch, checkbox or slider passes its hover to the row that highlights (PodUi.hoverRow). -->
+    <item name="hover_row" type="id" />
+    <!-- 968: a switch's own thumb, kept while the Pod's compact thumb is shown (PodUi.podSwitch). -->
+    <item name="switch_default_thumb" type="id" />
+    <!-- 969: a row or card whose only click flips a toggle passes its hover to that toggle (PodUi.toggleRow). -->
+    <item name="hover_toggle" type="id" />
+    <!-- Accessibility action on a Button & touch remapping row set to Voice commands: opens its settings. -->
+    <item name="remapping_remote_gear_action" type="id" />
+    <item name="remapping_voice_gear_action" type="id" />
+</resources>

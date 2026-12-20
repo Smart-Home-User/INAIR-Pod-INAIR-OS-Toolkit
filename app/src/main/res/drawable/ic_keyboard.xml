@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keyboard outline with two key rows and a space bar; tinted in code. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.6"
+        android:fillColor="#00000000"
+        android:pathData="M4,5.5h16a2,2 0,0 1,2 2v9a2,2 0,0 1,-2 2h-16a2,2 0,0 1,-2 -2v-9a2,2 0,0 1,2 -2z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M5,8h2v2h-2zM8,8h2v2h-2zM11,8h2v2h-2zM14,8h2v2h-2zM17,8h2v2h-2zM5,11h2v2h-2zM8,11h2v2h-2zM11,11h2v2h-2zM14,11h2v2h-2zM17,11h2v2h-2zM8,14.5h8v1.8h-8z" />
+</vector>

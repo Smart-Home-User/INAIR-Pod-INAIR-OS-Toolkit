@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.INAIROSToolkit" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:navigationBarColor">@color/pod_background</item>
+        <item name="android:statusBarColor">@color/pod_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorAccent">@color/pod_blue</item>
+        <item name="android:windowBackground">@color/pod_background</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:scrollbarThumbVertical">@drawable/scrollbar_thumb</item>
+        <item name="android:scrollbarTrackVertical">@drawable/scrollbar_track</item>
+        <item name="android:scrollbarThumbHorizontal">@drawable/scrollbar_thumb</item>
+        <item name="android:scrollbarTrackHorizontal">@drawable/scrollbar_track_horizontal</item>
+        <item name="android:scrollbarSize">6dp</item>
+    </style>
+
+    <!-- Toolkit dialogs: the default alert overlay without its large minimum width, so short
+         choice lists can be compact. ToolkitDialog still caps the reading width. -->
+    <style name="ThemeOverlay.INAIROSToolkit.Dialog" parent="android:ThemeOverlay.Material.Dialog.Alert">
+        <item name="android:colorAccent">@color/pod_blue</item>
+        <item name="android:windowMinWidthMajor">0%</item>
+        <item name="android:windowMinWidthMinor">0%</item>
+    </style>
+
+    <style name="Theme.INAIROSToolkit.PodDeck" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:colorAccent">@color/pod_blue</item>
+        <item name="android:navigationBarColor">@color/pod_background</item>
+        <item name="android:statusBarColor">@color/pod_background</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
+    <!-- 853: the Shizuku pairing-code window: a small floating window over whatever is open. -->
+    <style name="Theme.INAIROSToolkit.PairingPopup" parent="android:style/Theme.Material.Dialog.NoActionBar">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorAccent">@color/pod_blue</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowCloseOnTouchOutside">false</item>
+        <item name="android:windowMinWidthMajor">0%</item>
+        <item name="android:windowMinWidthMinor">0%</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+</resources>
