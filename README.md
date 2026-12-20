@@ -12,9 +12,10 @@ Customize button mappings and touch gestures, manage app windows and display mod
 
 ## Requirements
 
-- An INAIR Pod running INAIR OS.
-- Shizuku or Root for features that need elevated permissions.
-- XR glasses, a monitor or a TV for window controls and gestures such as Draw.
+- An **INAIR Pod** running INAIR OS.
+- **Shizuku or root access** for features that require elevated permissions, including button remapping, gesture controls and the full Widget Deck.
+
+**Root is optional.** Shizuku allows you to use Toolkit without rooting your INAIR Pod.
 
 ## Get started
 
@@ -25,7 +26,7 @@ Customize button mappings and touch gestures, manage app windows and display mod
 
 Hold the center of the Pod screen and press the **Home button**. By default, this opens **Window & Display** with a display connected. With the Pod alone, it opens your preferred widget if Widget Deck is enabled.
 
-**Root is optional.** Toolkit works with Shizuku on an unrooted Pod. Both support automatic startup, although Root may provide more reliable startup after a reboot.
+Shizuku and root both support automatic startup. Root may be more reliable after a reboot.
 
 If you follow the [unofficial INAIR Pod rooting guide](https://xrealguide.wixsite.com/unofficial/how-to-root-inair-pod), use the file for your exact INAIR OS build. Back up your Pod first because unlocking the bootloader erases your data.
 
